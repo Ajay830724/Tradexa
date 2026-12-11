@@ -1,10 +1,13 @@
 
-import './App.css'
+// import './App.css'
+import HomePage from './landing_page/home/HomePage'
+
 
 function App() {
   return (
     <>
-      <h1>Hii bro</h1>
+      <HomePage />
+
     </>
   )
 }
