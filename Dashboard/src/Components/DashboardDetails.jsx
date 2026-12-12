@@ -3,6 +3,8 @@ import Summery from "./Summery";
 import Holdings from "./Holdings";
 import Positions from "./Positions";
 import Orders from "./Orders";
+import Login from "./Login";
+import Register from "./Register";
 
 export default function DashboardDetails(){
     return (
@@ -14,8 +16,9 @@ export default function DashboardDetails(){
                     <Route path="/holdings" element={ <Holdings/>} />
                     <Route path="/positions" element={ <Positions/>} />
                     <Route path="/ipo" element={ <h1>ipo Page</h1>} />
-                    <Route path="/signup" element={ <h1>signup Page</h1>} />
-                    <Route path="/login" element={ <h1>login Page</h1>} />
+                    <Route path="/signup" element={ <Register/>} />
+                    <Route path="/login" element={ <Login/>} />
+                    <Route path="/logout" element={ <Login/>} />
                 </Routes>
         </div>
     )

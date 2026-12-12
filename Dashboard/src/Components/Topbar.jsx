@@ -1,6 +1,31 @@
-import { NavLink ,Link } from "react-router"
+import { NavLink ,Link,useNavigate } from "react-router"
+import axios from "axios";
+// import { AuthContext } from "./WatchList/Context";
+import { useContext } from "react";
+
+import { AuthContext } from "./WatchList/Context";
+import { useEffect } from "react";
+
 
 export default function Topbar(){
+    const navigate = useNavigate();
+    const { isLoggedIn, setIsLoggedIn } = useContext(AuthContext);
+
+    const handleLogout = async (e) => {
+        e.preventDefault();
+        try {
+            const response = await axios.post( "http://localhost:3000/logout", {}, { withCredentials: true } );
+            console.log(response.data.message);
+            setIsLoggedIn(false);
+            navigate("/login");
+
+        } catch (error) {
+            console.log("Logout Failed:", error);
+        }
+    };
+
+
+    // console.log(`user is : ${isLoggedIn}`)
     return(
         <div className=" topbar border-bottom">
             <div className="col-4 p-3 border-end border-end nav1">
@@ -40,12 +65,22 @@ export default function Topbar(){
                         <li>
                             <NavLink to="/ipo"><b>IPO/Bids</b> </NavLink>                            
                         </li>
-                        <li>
-                            <NavLink to="/signup"><b>Signup</b> </NavLink>                            
-                        </li>
-                        <li>
-                            <NavLink to="/login"><b>Login</b> </NavLink>                            
-                        </li>
+                        {isLoggedIn ? (
+                                <li>
+                                    <NavLink to="/logout" onClick={handleLogout}><b>Logout</b> </NavLink>                            
+                                </li>
+                            ):(
+                            <>
+                                <li>
+                                    <NavLink to="/signup"><b>Signup</b> </NavLink>                            
+                                </li>
+                                <li>
+                                    <NavLink to="/login"><b>Login</b> </NavLink>                            
+                                </li>                        
+                            </>
+
+                            )                        
+                        }
     
                     </ul>
                 </div>
