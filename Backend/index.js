@@ -33,12 +33,11 @@ app.use( session({
   secret: 'My Super Secrate',
   resave: false,
   saveUninitialized: true,
-    cookie: {
-        maxAge: 7 * 24 * 60 * 60 * 1000,
-        httpOnly: true,
-        secure: true,
-        sameSite: "none"
-    }
+  cookie:{
+    expires: Date.now() +7*24*60*60*1000,
+    maxAge: 7*24*60*60*1000,
+    httpOnly: true,
+  }
 }));
 
 app.use(passport.initialize());
