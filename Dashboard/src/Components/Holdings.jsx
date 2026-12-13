@@ -1,8 +1,7 @@
 // import { holdings } from "../data/data"
 import { useEffect, useState } from "react";
 import axios from "axios"
-
-// import { VerticalBarChart } from "./VerticalBarChart";
+import { VerticalBarChart } from "./chart";
 
 export default function Holdings(){
 
@@ -23,18 +22,16 @@ export default function Holdings(){
         fetchHoldings();
     },[]);
 
-    // Bar chart ..
-    
-    // const labels= allHoldings.map((subArr)=>subArr["name"]);
-    // const data = {
-    //   labels: labels,
-    //   datasets: [{
-    //     label: 'Holdings',
-    //     data: allHoldings.map((stock)=>stock.price)
-    //   }]
-    // };
+    // Bar chart - Data & Labels
+    const labels = allHoldings.map((stock)=>stock.name);
+    const data = {
+    labels,
+    datasets: [    {
+        label: 'Holdings',
+        data: allHoldings.map((stock)=>stock.price)      
+        }]
+    };
 
-    // const allHoldings= holdings;
     return (
         <div className=" holdings p-3 nav-compo">
             <h2>Holding {allHoldings.length}</h2>
@@ -72,7 +69,9 @@ export default function Holdings(){
                     })}
                 </tbody>                
             </table>
-            {/* <VerticalBarChart data={data}/> */}
+            <div className="m-3">
+                <VerticalBarChart  data={data}/>
+            </div>
         </div>
     )
 }

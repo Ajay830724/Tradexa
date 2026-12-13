@@ -4,6 +4,7 @@ import { actionButtons } from "./Context";
 import WatchListItem from "./WatchListItem"
 
 import OrderForm from "./OrderForm"
+import { DoughnutChart } from "../chart";
 
 
 
@@ -11,6 +12,32 @@ export default function Watchlist() {
     const[isOrderAction, setOrderAction]= useState(false);
     const[orderData, setOrderData]= useState({});   
     const[orderMode, setOrderMode]= useState("");  
+
+
+    
+    
+// random color generator for donut chat
+const stockData = watchlist.map((stock) => stock.price);
+const generateColors = (length) => {
+    return Array.from({ length }, (_, index) => {
+        const hue = (index * 137.508) % 360;
+        return `hsla(${hue}, 75%, 60%, 0.8)`;
+    });
+};
+
+const data = {
+    labels: watchlist.map((stock) => stock.name),
+    datasets: [
+        {
+            label: "Stock Price (₹)",
+            data: stockData,
+            backgroundColor: generateColors(watchlist.length),
+            borderColor: "#ffffff",
+            borderWidth: 2,
+            hoverOffset: 10
+        }
+    ]
+};
 
     return(
         <actionButtons.Provider value={{ setOrderAction, setOrderData , orderMode, setOrderMode}} >
@@ -26,9 +53,9 @@ export default function Watchlist() {
                             return <WatchListItem stock={stock} key={idx}/>
                         })}
                     </div>  
-                    {/* <div className="my-5">
+                    <div className="my-5">
                         <DoughnutChart data={data} />
-                    </div>           */}
+                    </div>          
                 </div>
                 {isOrderAction && <OrderForm stock={orderData } /> }
             </div>

@@ -1,6 +1,7 @@
 // import { positions } from "../data/data"
 import axios from "axios";
 import { useEffect, useState } from "react";
+import { VerticalBarChart } from "./chart";
 
 export default function Positions(){
     const [allPositions, setAllPositions]= useState([]);
@@ -20,6 +21,16 @@ export default function Positions(){
         fetchPositions();
     },[])
 
+
+    // Bar chart - Data & Labels
+    const labels = allPositions.map((stock)=>stock.name);
+    const data = {
+    labels,
+    datasets: [    {
+        label: 'Holdings',
+        data: allPositions.map((stock)=>stock.price)      
+        }]
+    };
 
     return (
         <div className=" holdings  nav-compo p-3">
@@ -54,9 +65,11 @@ export default function Positions(){
                         </tr>
                         )
                     })}
-                </tbody>
-                
+                </tbody>                
             </table>
+            <div className="m-3">
+                <VerticalBarChart  data={data}/>
+            </div>
         </div>
     )
 }

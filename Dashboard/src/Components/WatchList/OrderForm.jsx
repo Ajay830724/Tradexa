@@ -6,7 +6,6 @@ import axios from "axios";
 export default function OrderForm({stock}){
 
     const {orderMode,setOrderAction} = useContext(actionButtons); 
-
     const handleBuy= async(prevData, currData)=>{
         let qty= currData.get("qty");
         let price= currData.get("price");      
@@ -28,8 +27,8 @@ export default function OrderForm({stock}){
         }
     }
 
-    
     const [data, action, isPending] = useActionState(handleBuy,undefined); 
+
 
     return (
         <div className="mt-5 p-3 border buyActionWindow"  style={{backgroundColor:"#FBEFEF", margin:"0px" , padding:"0px"}}>
