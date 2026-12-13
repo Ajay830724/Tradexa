@@ -11,7 +11,7 @@ export default function Home(){
     const [isLoggedIn, setIsLoggedIn] = useState(false); 
     
      useEffect(() => {
-        axios.get("http://localhost:3000/isLoggedIn", {withCredentials: true})
+        axios.get("https://tradexa1.onrender.com/isLoggedIn", {withCredentials: true})
         .then((res) => {
             console.log(`home.js me : ${res.data.isLoggedIn}`)
             setIsLoggedIn(res.data.isLoggedIn);

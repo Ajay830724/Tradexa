@@ -21,7 +21,7 @@ export default function Login() {
 
         try {
             console.log(formData);
-            const response = await axios.post( "http://localhost:3000/loginUser", formData, { withCredentials: true } );
+            const response = await axios.post( "https://tradexa1.onrender.com/loginUser", formData, { withCredentials: true } );
             console.log(response.data);
 
             // Navigate after successful login

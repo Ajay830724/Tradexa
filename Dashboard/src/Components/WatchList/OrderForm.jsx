@@ -12,7 +12,7 @@ export default function OrderForm({stock}){
 
         if(qty && price){
             try{
-                const response= await axios.post("http://localhost:3000/allOrders",{ qty, price, name:stock.name, mode:orderMode })
+                const response= await axios.post("https://tradexa1.onrender.com/allOrders",{ qty, price, name:stock.name, mode:orderMode })
                 console.log(response.data.message);
             }
             catch(err){

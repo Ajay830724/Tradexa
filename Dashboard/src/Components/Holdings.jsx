@@ -10,7 +10,7 @@ export default function Holdings(){
     useEffect(()=>{
         const fetchHoldings= async ()=>{
             try{
-                let response= await axios.get("http://localhost:3000/allHoldings",{ withCredentials: true });
+                let response= await axios.get("https://tradexa1.onrender.com/allHoldings",{ withCredentials: true });
                 // console.log(response.data);
                 setAllHoldings(response.data?.allHoldings);
             }

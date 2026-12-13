@@ -14,7 +14,7 @@ export default function Topbar(){
     const handleLogout = async (e) => {
         e.preventDefault();
         try {
-            const response = await axios.post( "http://localhost:3000/logout", {}, { withCredentials: true } );
+            const response = await axios.post( "https://tradexa1.onrender.com/logout", {}, { withCredentials: true } );
             console.log(response.data.message);
             setIsLoggedIn(false);
             navigate("/login");

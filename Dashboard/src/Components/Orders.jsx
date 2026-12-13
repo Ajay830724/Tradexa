@@ -8,7 +8,7 @@ export default function Orders(){
     useEffect(()=>{
             const fetchOrders= async()=>{
                 try{
-                    const response= await axios.get("http://localhost:3000/allOrders",{ withCredentials: true })
+                    const response= await axios.get("https://tradexa1.onrender.com/allOrders",{ withCredentials: true })
                     // console.log(response.data);
                     setAllOrders(response.data?.allOrders);
                 }

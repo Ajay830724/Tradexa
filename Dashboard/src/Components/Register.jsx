@@ -18,7 +18,7 @@ export default function Register() {
         e.preventDefault();
 
         try {
-            const response = await axios.post( "http://localhost:3000/registerUser", { name: formData.name, email: formData.email, pass: formData.password },{withCredentials: true});
+            const response = await axios.post( "https://tradexa1.onrender.com/registerUser", { name: formData.name, email: formData.email, pass: formData.password },{withCredentials: true});
             console.log("Register Response:", response);
             if(response.status==200){
                 navigate("/");

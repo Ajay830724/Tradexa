@@ -9,7 +9,7 @@ export default function Positions(){
     useEffect(()=>{
         const fetchPositions= async()=>{
             try{
-                const response= await axios.get("http://localhost:3000/allPositions",{ withCredentials: true})
+                const response= await axios.get("https://tradexa1.onrender.com/allPositions",{ withCredentials: true})
                 // console.log(response.data);
                 setAllPositions(response.data?.allPositions);
             }
